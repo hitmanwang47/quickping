@@ -22,8 +22,8 @@ if defined VCVARS (
     call "%VCVARS%" >nul 2>&1
     if !ERRORLEVEL! EQU 0 (
     echo Building with MSVC...
-    cl /EHsc /O2 /W3 /MT quickping.cpp /Fe:quickping.exe ^
-        /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib
+    cl /EHsc /O2 /W3 /utf-8 /MT quickping.cpp /Fe:quickping.exe ^
+        /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib /SUBSYSTEM:WINDOWS
         goto :check
     )
 )
@@ -41,8 +41,8 @@ rem Try running from default PATH
 where cl.exe >nul 2>&1
 if !ERRORLEVEL! EQU 0 (
     echo Building with MSVC from PATH...
-    cl /EHsc /O2 /W3 /MT quickping.cpp /Fe:quickping.exe ^
-        /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib
+    cl /EHsc /O2 /W3 /utf-8 /MT quickping.cpp /Fe:quickping.exe ^
+        /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib /SUBSYSTEM:WINDOWS
     goto :check
 )
 

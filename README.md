@@ -41,15 +41,13 @@
 **MSVC**（在 Developer Command Prompt 中）：
 
 ```batch
-cl /EHsc /O2 /W3 /MT quickping.cpp /Fe:quickping.exe ^
-    /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib
+cl /EHsc /O2 /W3 /utf-8 /MT quickping.cpp /Fe:quickping.exe /link user32.lib gdi32.lib comctl32.lib iphlpapi.lib ws2_32.lib /SUBSYSTEM:WINDOWS
 ```
 
 **MinGW-w64**：
 
 ```batch
-g++ -std=c++11 -municode -o quickping.exe quickping.cpp ^
-    -luser32 -lgdi32 -lcomctl32 -liphlpapi -lws2_32 -latomic -static -O2 -mwindows
+g++ -std=c++11 -municode -o quickping.exe quickping.cpp -luser32 -lgdi32 -lcomctl32 -liphlpapi -lws2_32 -latomic -static -O2 -mwindows
 ```
 
 或直接运行 `build.bat` 自动检测编译器并编译。
@@ -63,6 +61,8 @@ g++ -std=c++11 -municode -o quickping.exe quickping.cpp ^
 | `-latomic` | 链接原子操作库（MinGW GCC 4.9） |
 | `-static` | 静态链接，生成独立 exe |
 | `-mwindows` | GUI 子系统，无控制台窗口 |
+| `/utf-8` | 按 UTF-8 解析源码，保证中文界面正常（MSVC 必需） |
+| `/SUBSYSTEM:WINDOWS` | GUI 子系统，不弹出控制台窗口（MSVC 必需） |
 
 ## 使用说明
 

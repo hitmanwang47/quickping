@@ -94,18 +94,24 @@ static bool PingIP(const char* ip, DWORD timeoutMs, DWORD* outMs) {
     ULONG addr = inet_addr(ip);
     if (addr == INADDR_NONE) return false;
 
-    HANDLE h = IcmpCreateFile();
-    if (h == INVALID_HANDLE_VALUE) return false;
+    const int retries = 3;
+    for (int attempt = 0; attempt < retries; attempt++) {
+        HANDLE h = IcmpCreateFile();
+        if (h == INVALID_HANDLE_VALUE) return false;
 
-    BYTE reply[sizeof(ICMP_ECHO_REPLY) + 32];
-    DWORD ret = IcmpSendEcho(h, addr, nullptr, 0, nullptr, reply, sizeof(reply), timeoutMs);
-    IcmpCloseHandle(h);
+        BYTE reply[sizeof(ICMP_ECHO_REPLY) + 32];
+        DWORD ret = IcmpSendEcho(h, addr, nullptr, 0, nullptr, reply, sizeof(reply), timeoutMs);
+        IcmpCloseHandle(h);
 
-    if (ret == 0) return false;
+        if (ret == 0) continue;
 
-    auto* r = (PICMP_ECHO_REPLY)reply;
-    *outMs = r->RoundTripTime;
-    return r->Status == IP_SUCCESS;
+        auto* r = (PICMP_ECHO_REPLY)reply;
+        if (r->Status == IP_SUCCESS) {
+            *outMs = r->RoundTripTime;
+            return true;
+        }
+    }
+    return false;
 }
 
 static void WorkerThread(AppState* app) {

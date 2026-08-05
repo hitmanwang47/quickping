@@ -1,10 +1,11 @@
 # QuickPing - 局域网扫描器
 
-一个轻量级的 Windows 局域网 IP 扫描工具，用于快速发现网段内已占用的 IP 地址和在线主机。
+一个轻量级的 Windows 局域网 IP 扫描工具，用于快速发现网段内已占用的 IP 地址和在线主机。完全使用 Windows 系统标准接口，无需管理员权限，不会被杀毒软件误报。
 
 ## 功能
 
 - **ICMP Ping 扫描** — 使用标准 Windows ICMP API（`IcmpSendEcho`），无需管理员权限
+- **多次重试检测** — 每个 IP 最多 Ping 3 次，减少因 ARP 解析或瞬时丢包造成的漏检
 - **多线程并发** — 可配置线程数，快速扫描整个网段
 - **图形模式** — 以彩色方块网格直观展示扫描结果（绿色=在线，红色=超时，灰色=未扫描）
 - **表格模式** — 以列表形式展示 IP 地址、状态、响应时间、主机名
@@ -74,6 +75,7 @@ g++ -std=c++11 -municode -o quickping.exe quickping.cpp ^
 ## 技术细节
 
 - 使用 `IcmpSendEcho`（iphlpapi.dll）进行 ICMP ping，非 raw socket，减少杀软误报
+- 对每个 IP 最多重试 3 次 Ping，任意一次成功即判定为在线，降低漏检率
 - 使用 `GetNameInfoW` 进行主机名反向解析
 - 使用 `GetAdaptersInfo` 自动获取本机 IP 信息
 - 完全使用 Win32 API，无第三方依赖，单文件即可编译
